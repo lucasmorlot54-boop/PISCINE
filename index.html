@@ -54,6 +54,27 @@
             autocomplete="off">
         </div>
 
+        <!-- Choix du mode de traitement chlore -->
+        <div class="champ">
+          <label>Mode de traitement chlore</label>
+          <div class="groupe-radio">
+            <label class="radio-btn">
+              <input type="radio" name="mode-chlore" value="entretien" checked>
+              <span>
+                <strong>Entretien</strong>
+                <small>Galets lente dissolution</small>
+              </span>
+            </label>
+            <label class="radio-btn">
+              <input type="radio" name="mode-chlore" value="choc">
+              <span>
+                <strong>Chlore choc</strong>
+                <small>Granulés Dichloro 55 %</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
         <button type="submit" class="btn btn-primaire">Calculer et enregistrer</button>
       </form>
 
@@ -132,18 +153,18 @@
 
           <div class="champ">
             <label for="rgl-dose-plus">
-              Dose pH+ <span class="unite">(g/m³ par 0,1 de pH)</span>
+              Dose pH+ <span class="unite">(L / 100 m³ pour 0,2 de pH)</span>
             </label>
             <input type="number" id="rgl-dose-plus" inputmode="decimal"
-                   min="0.5" max="500" step="0.5">
+                   min="0.1" max="50" step="0.1">
           </div>
 
           <div class="champ">
             <label for="rgl-dose-moins">
-              Dose pH− <span class="unite">(g/m³ par 0,1 de pH)</span>
+              Dose pH− <span class="unite">(L / 100 m³ pour 0,2 de pH)</span>
             </label>
             <input type="number" id="rgl-dose-moins" inputmode="decimal"
-                   min="0.5" max="500" step="0.5">
+                   min="0.1" max="50" step="0.1">
           </div>
         </div>
 

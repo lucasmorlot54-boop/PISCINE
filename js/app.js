@@ -56,8 +56,9 @@ document.getElementById('form-mesures').addEventListener('submit', function (e) 
   }
 
   const reglages = getReglages();
+  const modeChlore = document.querySelector('input[name="mode-chlore"]:checked').value;
   const resultPH = calculerPH(phVal, reglages);
-  const resultChlore = conseilChlore(chloreVal, reglages);
+  const resultChlore = conseilChlore(chloreVal, reglages, modeChlore);
 
   afficherResultatPH(phVal, resultPH, reglages);
   afficherResultatChlore(chloreVal, resultChlore, reglages);
@@ -85,13 +86,17 @@ function afficherResultatPH(phMesure, resultat, reglages) {
       <span class="plage-cible">cible : ${reglages.phMin}–${reglages.phMax}</span>
     </div>
     <p class="resultat-message">${resultat.message}</p>
+    ${!estOk ? `<div class="encart-securite">
+      ⚠️ <strong>Produit corrosif.</strong> Portez gants et lunettes. Ne mélangez jamais les produits entre eux. Versez toujours le produit dans l'eau, jamais l'inverse.
+    </div>` : ''}
   `;
 }
 
 function afficherResultatChlore(chloreMesure, resultat, reglages) {
   const el = document.getElementById('resultat-chlore');
-  const couleurs = { ok: 'vert', bas: 'orange', haut: 'rouge' };
+  const couleurs = { ok: 'vert', bas: 'orange', haut: 'rouge', choc: 'rouge' };
   const estOk = resultat.statut === 'ok';
+  const estChoc = resultat.statut === 'choc';
 
   el.className = `carte-resultat ${estOk ? 'resultat-ok' : 'resultat-avertissement'}`;
   el.innerHTML = `
@@ -101,6 +106,9 @@ function afficherResultatChlore(chloreMesure, resultat, reglages) {
       <span class="plage-cible">cible : ${reglages.chloreMin}–${reglages.chloreMax} mg/L</span>
     </div>
     <p class="resultat-message">${resultat.conseil}</p>
+    ${estChoc ? `<div class="encart-securite">
+      ⚠️ <strong>Produit corrosif.</strong> Portez gants et lunettes. Ne mélangez jamais les produits entre eux. Versez toujours le produit dans l'eau, jamais l'inverse.
+    </div>` : ''}
   `;
 }
 

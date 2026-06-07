@@ -456,6 +456,82 @@ body.avec-banniere .conteneur-principal {
 }
 
 /* =====================================================
+   Choix mode chlore (radios stylisés en tuiles)
+   ===================================================== */
+
+.groupe-radio {
+  display: flex;
+  gap: 10px;
+}
+
+.radio-btn {
+  flex: 1;
+  cursor: pointer;
+}
+
+/* Cache l'input natif sans le supprimer pour l'accessibilité */
+.radio-btn input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-btn span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  padding: 12px 8px;
+  min-height: 68px;
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--texte-sec);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio-btn span strong {
+  font-size: 0.92rem;
+  color: var(--texte);
+}
+
+.radio-btn span small {
+  font-size: 0.72rem;
+  color: var(--texte-sec);
+}
+
+.radio-btn input[type="radio"]:checked + span {
+  border-color: var(--bleu-eau);
+  background: var(--bleu-clair);
+  color: var(--bleu-profond);
+}
+
+.radio-btn input[type="radio"]:checked + span strong {
+  color: var(--bleu-profond);
+}
+
+/* =====================================================
+   Encart avertissement sécurité
+   ===================================================== */
+
+.encart-securite {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #9a3412;
+  line-height: 1.55;
+}
+
+/* =====================================================
    Responsive — écrans légèrement plus larges
    ===================================================== */
 
