@@ -1,0 +1,19 @@
+{
+  "name": "Piscine — pH & Chlore",
+  "short_name": "Piscine",
+  "description": "Suivi du pH et du chlore de votre piscine",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f9ff",
+  "theme_color": "#0ea5e9",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

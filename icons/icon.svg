@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Fond arrondi bleu piscine -->
+  <rect width="192" height="192" rx="44" fill="#0ea5e9"/>
+
+  <!-- Vagues de l'eau (bas) -->
+  <path d="M20 138 Q48 118 76 138 Q104 158 132 138 Q160 118 188 138"
+        stroke="white" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M20 155 Q48 135 76 155 Q104 175 132 155 Q160 135 188 155"
+        stroke="white" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Goutte d'eau centrale -->
+  <path d="M96 38 C96 38 60 85 60 112 C60 131 76.6 146 96 146 C115.4 146 132 131 132 112 C132 85 96 38 96 38Z"
+        fill="white" opacity="0.95"/>
+
+  <!-- Texte pH dans la goutte -->
+  <text x="96" y="126"
+        font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="30" font-weight="700"
+        text-anchor="middle"
+        fill="#0ea5e9">pH</text>
+</svg>

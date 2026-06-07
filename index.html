@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0ea5e9">
+  <meta name="description" content="Suivi du pH et du chlore de votre piscine">
+
+  <!-- PWA / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Piscine">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+
+  <link rel="manifest" href="manifest.json">
+  <title>Piscine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Bannière rappel (visible si ≥ 4 jours sans mesure) -->
+  <div id="banniere-rappel" class="banniere-rappel hidden" role="alert" aria-live="polite">
+    💧 Pensez à mesurer le pH et le chlore
+  </div>
+
+  <main class="conteneur-principal">
+
+    <!-- ==========================================
+         Écran 1 : MESURES
+         ========================================== -->
+    <section id="ecran-mesures" class="ecran actif" aria-label="Saisie des mesures">
+      <h1 class="titre-ecran">Mesures du jour</h1>
+
+      <form id="form-mesures" novalidate>
+        <div class="champ">
+          <label for="input-ph">pH mesuré</label>
+          <input
+            type="number"
+            id="input-ph"
+            inputmode="decimal"
+            min="0" max="14" step="0.1"
+            placeholder="ex. 7,2"
+            autocomplete="off">
+        </div>
+
+        <div class="champ">
+          <label for="input-chlore">Chlore libre <span class="unite">(mg/L)</span></label>
+          <input
+            type="number"
+            id="input-chlore"
+            inputmode="decimal"
+            min="0" max="20" step="0.1"
+            placeholder="ex. 1,5"
+            autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn btn-primaire">Calculer et enregistrer</button>
+      </form>
+
+      <!-- Zone résultats (masquée jusqu'à la première validation) -->
+      <div id="resultats" class="resultats hidden" aria-live="polite">
+        <div id="resultat-ph" class="carte-resultat"></div>
+        <div id="resultat-chlore" class="carte-resultat"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Écran 2 : HISTORIQUE
+         ========================================== -->
+    <section id="ecran-historique" class="ecran" aria-label="Historique des mesures">
+      <h1 class="titre-ecran">Historique</h1>
+      <div id="liste-historique" class="liste-historique">
+        <p class="vide-message">Aucune mesure enregistrée.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Écran 3 : RÉGLAGES
+         ========================================== -->
+    <section id="ecran-reglages" class="ecran" aria-label="Réglages">
+      <h1 class="titre-ecran">Réglages</h1>
+
+      <form id="form-reglages" novalidate>
+
+        <!-- Volume -->
+        <div class="groupe-reglages">
+          <h2 class="titre-groupe">Piscine</h2>
+          <div class="champ">
+            <label for="rgl-volume">Volume du bassin <span class="unite">(m³)</span></label>
+            <input type="number" id="rgl-volume" inputmode="decimal"
+                   min="1" max="1000" step="1">
+          </div>
+        </div>
+
+        <!-- Plages cibles -->
+        <div class="groupe-reglages">
+          <h2 class="titre-groupe">Plages cibles</h2>
+
+          <div class="champ-ligne">
+            <div class="champ">
+              <label for="rgl-ph-min">pH minimum</label>
+              <input type="number" id="rgl-ph-min" inputmode="decimal"
+                     min="0" max="14" step="0.1">
+            </div>
+            <div class="champ">
+              <label for="rgl-ph-max">pH maximum</label>
+              <input type="number" id="rgl-ph-max" inputmode="decimal"
+                     min="0" max="14" step="0.1">
+            </div>
+          </div>
+
+          <div class="champ-ligne">
+            <div class="champ">
+              <label for="rgl-chlore-min">Chlore min <span class="unite">(mg/L)</span></label>
+              <input type="number" id="rgl-chlore-min" inputmode="decimal"
+                     min="0" max="20" step="0.1">
+            </div>
+            <div class="champ">
+              <label for="rgl-chlore-max">Chlore max <span class="unite">(mg/L)</span></label>
+              <input type="number" id="rgl-chlore-max" inputmode="decimal"
+                     min="0" max="20" step="0.1">
+            </div>
+          </div>
+        </div>
+
+        <!-- Doses produits -->
+        <div class="groupe-reglages">
+          <h2 class="titre-groupe">Doses produits</h2>
+          <p class="aide-texte">
+            Valeur indicative — vérifiez le dosage sur votre bidon et ajustez si besoin.
+          </p>
+
+          <div class="champ">
+            <label for="rgl-dose-plus">
+              Dose pH+ <span class="unite">(g/m³ par 0,1 de pH)</span>
+            </label>
+            <input type="number" id="rgl-dose-plus" inputmode="decimal"
+                   min="0.5" max="500" step="0.5">
+          </div>
+
+          <div class="champ">
+            <label for="rgl-dose-moins">
+              Dose pH− <span class="unite">(g/m³ par 0,1 de pH)</span>
+            </label>
+            <input type="number" id="rgl-dose-moins" inputmode="decimal"
+                   min="0.5" max="500" step="0.5">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primaire">Enregistrer les réglages</button>
+        <button type="button" id="btn-reinit" class="btn btn-secondaire">
+          Réinitialiser les valeurs par défaut
+        </button>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Navigation en bas -->
+  <nav class="nav-bas" aria-label="Navigation principale">
+
+    <button class="nav-btn actif" data-ecran="mesures" aria-label="Mesures">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+        <path d="M12 6v6l4 2"/>
+        <!-- Goutte d'eau stylisée -->
+        <path d="M12 8 C12 8 8 13 8 15.5 C8 17.43 9.79 19 12 19 C14.21 19 16 17.43 16 15.5 C16 13 12 8 12 8Z"
+              stroke-width="1.8"/>
+      </svg>
+      <span>Mesures</span>
+    </button>
+
+    <button class="nav-btn" data-ecran="historique" aria-label="Historique">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <span>Historique</span>
+    </button>
+
+    <button class="nav-btn" data-ecran="reglages" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06
+                 a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09
+                 A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83
+                 l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09
+                 A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83
+                 l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09
+                 a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83
+                 l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09
+                 a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Réglages</span>
+    </button>
+
+  </nav>
+
+  <script src="js/calculs.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
