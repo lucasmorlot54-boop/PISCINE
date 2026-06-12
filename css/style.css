@@ -19,6 +19,7 @@
   --ombre:          0 1px 4px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.05);
   --hauteur-nav:    68px;
   --hauteur-bann:   46px;
+  --hauteur-select: 44px;
 }
 
 /* --- Reset & base --- */
@@ -80,9 +81,14 @@ input[type="number"] {
   display: none;
 }
 
-/* Décale le contenu principal quand la bannière est visible */
+/* Décale le sélecteur de piscine quand la bannière est visible */
+body.avec-banniere .selecteur-piscine {
+  top: var(--hauteur-bann);
+}
+
+/* Décale le contenu quand la bannière est visible */
 body.avec-banniere .conteneur-principal {
-  padding-top: calc(var(--hauteur-bann) + 20px);
+  padding-top: calc(var(--hauteur-bann) + var(--hauteur-select) + 20px);
 }
 
 /* =====================================================
@@ -92,7 +98,7 @@ body.avec-banniere .conteneur-principal {
 .conteneur-principal {
   max-width: 480px;
   margin: 0 auto;
-  padding: 20px 16px calc(var(--hauteur-nav) + 20px + env(safe-area-inset-bottom));
+  padding: calc(var(--hauteur-select) + 20px) 16px calc(var(--hauteur-nav) + 20px + env(safe-area-inset-bottom));
   min-height: 100dvh;
 }
 
@@ -363,11 +369,22 @@ body.avec-banniere .conteneur-principal {
 .carte-historique {
   background: var(--blanc);
   border-radius: var(--rayon);
-  padding: 14px 12px 14px 16px;
   box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.historique-entete {
   display: flex;
   align-items: center;
+  padding: 14px 8px 14px 16px;
   gap: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+}
+
+.carte-historique.ouvert .historique-entete {
+  background: var(--bleu-fond);
 }
 
 .historique-date {
@@ -397,8 +414,26 @@ body.avec-banniere .conteneur-principal {
   font-size: 0.75rem;
 }
 
-.btn-supprimer {
+.historique-actions {
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
+  gap: 2px;
+}
+
+.chevron {
+  font-size: 1rem;
+  color: var(--texte-sec);
+  padding: 6px 4px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.carte-historique.ouvert .chevron {
+  transform: rotate(180deg);
+}
+
+.btn-supprimer {
   background: none;
   border: none;
   cursor: pointer;
@@ -414,6 +449,24 @@ body.avec-banniere .conteneur-principal {
 .btn-supprimer:active {
   color: var(--rouge);
   background: #fef2f2;
+}
+
+.historique-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.carte-historique.ouvert .historique-detail {
+  max-height: 1000px;
+  transition: max-height 0.4s ease-in;
+}
+
+.detail-resultats {
+  padding: 4px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 /* =====================================================
@@ -453,6 +506,48 @@ body.avec-banniere .conteneur-principal {
   background: var(--bleu-fond);
   border-radius: 8px;
   border-left: 3px solid var(--bleu-eau);
+}
+
+/* =====================================================
+   Sélecteur de piscine (barre fixe sous la bannière)
+   ===================================================== */
+
+.selecteur-piscine {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  height: var(--hauteur-select);
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.btn-piscine {
+  flex: 1;
+  max-width: 160px;
+  height: 30px;
+  border: 2px solid var(--bordure);
+  border-radius: 20px;
+  background: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texte-sec);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-piscine.actif {
+  background: var(--bleu-eau);
+  border-color: var(--bleu-eau);
+  color: var(--blanc);
 }
 
 /* =====================================================
